@@ -2,7 +2,7 @@
  * @name Nightcore Starry
  * @author Toi
  * @description Discord 100% transparent avec ciel étoilé et étoiles filantes (inspiré du thème StarryNight de Spotify). CSS pur, sans JS.
- * @version 1.0
+ * @version 1.1
  */
 
 @import url("https://fonts.googleapis.com/css?family=Livvic&display=swap");
@@ -470,11 +470,11 @@ body::before {
   --brand-630: #4a8fcb !important;
   --brand-660: #3f7fb8 !important;
   --brand-700: #346ea3 !important;
-  --button-filled-brand-background: var(--nc-accent) !important;
-  --button-filled-brand-background-hover: #b4deff !important;
-  --button-filled-brand-background-active: #82c3f7 !important;
-  --button-filled-brand-text: #000000 !important;
-  --button-filled-brand-border: transparent !important;
+  --button-filled-brand-background: rgba(154, 209, 255, 0.14) !important;
+  --button-filled-brand-background-hover: rgba(154, 209, 255, 0.28) !important;
+  --button-filled-brand-background-active: rgba(154, 209, 255, 0.38) !important;
+  --button-filled-brand-text: #ffffff !important;
+  --button-filled-brand-border: rgba(154, 209, 255, 0.55) !important;
   --button-outline-brand-text: var(--nc-accent) !important;
   --button-outline-brand-border: var(--nc-accent) !important;
   --button-secondary-background: rgba(255, 255, 255, 0.10) !important;
@@ -736,11 +736,12 @@ pre {
    10. BOUTONS, ICÔNES, LIENS
    ============================================================ */
 [class*="lookFilled"][class*="colorBrand"] {
-  background-color: var(--nc-accent) !important;
-  color: #000 !important;
+  background-color: rgba(154, 209, 255, 0.14) !important;
+  border: 1px solid rgba(154, 209, 255, 0.55) !important;
+  color: #ffffff !important;
 }
 [class*="lookFilled"][class*="colorBrand"]:hover {
-  filter: brightness(1.15);
+  background-color: rgba(154, 209, 255, 0.28) !important;
 }
 
 a,
@@ -802,36 +803,42 @@ h1, h2, h3 {
    13. CORRECTIFS
    ============================================================ */
 
-/* Barres "NOUVEAU" (haut/bas de la liste des serveurs) : verre sombre + texte blanc lisible */
-[class*="unreadMentionsIndicator"] {
+/* Barres "NOUVEAU" (haut/bas de la liste des serveurs) : verre sombre + texte blanc */
+[class*="unreadMentions"],
+[class*="mentionsIndicator"],
+[class*="guilds"] [class*="mention_"],
+nav [class*="mention_"] {
   background: rgba(8, 14, 26, 0.88) !important;
-  border: 1px solid var(--nc-accent) !important;
+  background-color: rgba(8, 14, 26, 0.88) !important;
+  border: 1px solid rgba(154, 209, 255, 0.6) !important;
   border-radius: 10px !important;
   color: #ffffff !important;
   box-shadow: none !important;
-  overflow: hidden;
 }
-[class*="unreadMentionsIndicator"] *,
-[class*="unreadMentionsIndicator"] [class*="text"] {
-  color: #ffffff !important;
+[class*="unreadMentions"] *,
+[class*="mentionsIndicator"] *,
+[class*="guilds"] [class*="mention_"] *,
+nav [class*="mention_"] * {
   background: transparent !important;
-}
-[class*="unreadMentionsIndicator"] svg,
-[class*="unreadMentionsIndicator"] path {
+  color: #ffffff !important;
   fill: #ffffff !important;
 }
 
 /* Boutons pleins : texte noir sur accent clair, quelle que soit la classe utilisée */
-button[class*="colorBrand"][class*="lookFilled"],
-button[class*="lookFilled"][class*="colorBrand"],
-[class*="button_"][class*="lookFilled"][class*="colorBrand"],
-[class*="button_"][class*="colorBrand"] {
-  background-color: var(--nc-accent) !important;
-  color: #000000 !important;
+button[class*="colorBrand"],
+[class*="button_"][class*="colorBrand"],
+[class*="lookFilled"][class*="colorBrand"] {
+  background-color: rgba(154, 209, 255, 0.14) !important;
+  border: 1px solid rgba(154, 209, 255, 0.55) !important;
+  color: #ffffff !important;
+}
+button[class*="colorBrand"]:hover,
+[class*="button_"][class*="colorBrand"]:hover {
+  background-color: rgba(154, 209, 255, 0.28) !important;
 }
 button[class*="colorBrand"] *,
 [class*="button_"][class*="colorBrand"] * {
-  color: #000000 !important;
+  color: #ffffff !important;
 }
 
 /* Icône de serveur sélectionnée / bouton Accueil */
@@ -866,3 +873,59 @@ nav[class*="guilds"],
 
 /* Étoiles un peu moins agressives derrière le texte */
 #app-mount::before { opacity: .75; }
+
+/* Boutons du panneau vocal (caméra / partage d'écran / activités) : plus en bleu plein */
+[class*="panels_"] button[class*="lookFilled"],
+[class*="panels_"] [class*="lookFilled"],
+[class*="panels_"] button[class*="Brand"],
+[class*="panels_"] button[class*="Primary"],
+[class*="panels_"] button[class*="Secondary"],
+[class*="panels_"] [class*="actionButtons"] button,
+[class*="panels_"] [class*="buttons_"] button,
+section[class*="panels"] button[class*="lookFilled"],
+section[class*="panels"] [class*="lookFilled"],
+section[class*="panels"] [class*="actionButtons"] button,
+section[class*="panels"] [class*="buttons_"] button {
+  background: rgba(255, 255, 255, 0.08) !important;
+  background-color: rgba(255, 255, 255, 0.08) !important;
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+  color: #ffffff !important;
+  border-radius: 8px !important;
+}
+[class*="panels_"] button[class*="lookFilled"]:hover,
+[class*="panels_"] [class*="actionButtons"] button:hover,
+[class*="panels_"] [class*="buttons_"] button:hover,
+section[class*="panels"] button[class*="lookFilled"]:hover,
+section[class*="panels"] [class*="actionButtons"] button:hover,
+section[class*="panels"] [class*="buttons_"] button:hover {
+  background: rgba(154, 209, 255, 0.22) !important;
+  border-color: rgba(154, 209, 255, 0.5) !important;
+}
+[class*="panels_"] button[class*="lookFilled"] *,
+[class*="panels_"] [class*="actionButtons"] button *,
+[class*="panels_"] [class*="buttons_"] button *,
+section[class*="panels"] button[class*="lookFilled"] *,
+section[class*="panels"] [class*="actionButtons"] button *,
+section[class*="panels"] [class*="buttons_"] button * {
+  color: #ffffff !important;
+  fill: #ffffff !important;
+}
+
+/* Barre "NOUVEAUX MESSAGES NON LUS" + en-tête du serveur : fond flouté, sinon les salons passent dessous */
+[class*="unreadTop"],
+[class*="unreadBottom"],
+[class*="unreadBar"],
+[class*="unreadChannels"],
+[class*="sidebar_"] header,
+[class*="sidebar_"] [class*="bannerVisible"] {
+  background: rgba(8, 14, 26, 0.88) !important;
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  border-color: rgba(255, 255, 255, 0.08) !important;
+}
+[class*="unreadTop"] *,
+[class*="unreadBottom"] *,
+[class*="unreadBar"] *,
+[class*="unreadChannels"] * {
+  color: #ffffff !important;
+}
