@@ -461,6 +461,29 @@ body::before {
   --brand-500: var(--nc-accent) !important;
   --brand-experiment: var(--nc-accent) !important;
   --brand-experiment-560: var(--nc-accent) !important;
+  --brand-360: var(--nc-accent) !important;
+  --brand-400: var(--nc-accent) !important;
+  --brand-430: var(--nc-accent) !important;
+  --brand-530: #82c3f7 !important;
+  --brand-560: #6cb1ec !important;
+  --brand-600: #5aa0dc !important;
+  --brand-630: #4a8fcb !important;
+  --brand-660: #3f7fb8 !important;
+  --brand-700: #346ea3 !important;
+  --button-filled-brand-background: var(--nc-accent) !important;
+  --button-filled-brand-background-hover: #b4deff !important;
+  --button-filled-brand-background-active: #82c3f7 !important;
+  --button-filled-brand-text: #000000 !important;
+  --button-filled-brand-border: transparent !important;
+  --button-outline-brand-text: var(--nc-accent) !important;
+  --button-outline-brand-border: var(--nc-accent) !important;
+  --button-secondary-background: rgba(255, 255, 255, 0.10) !important;
+  --button-secondary-background-hover: rgba(255, 255, 255, 0.18) !important;
+  --control-brand-foreground: var(--nc-accent) !important;
+  --control-brand-foreground-new: var(--nc-accent) !important;
+  --text-brand: var(--nc-accent) !important;
+  --text-link: var(--nc-accent) !important;
+  --focus-primary: var(--nc-accent) !important;
 
   /* Discord "refresh" récent */
   --background-base-lowest: transparent !important;
@@ -574,10 +597,17 @@ nav[class*="guilds"],
 }
 
 /* Panneau utilisateur en bas à gauche */
-[class*="panels_"] > *,
+[class*="panels_"],
 section[class*="panels"] {
-  background: rgba(0, 0, 0, 0.30) !important;
+  background: rgba(8, 14, 26, 0.94) !important;
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
   border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.08) !important;
+}
+[class*="panels_"] > *,
+section[class*="panels"] > * {
+  background: transparent !important;
 }
 
 /* ============================================================
@@ -632,10 +662,13 @@ pre {
   background-color: rgba(255, 255, 255, 0.07) !important;
 }
 
-[class*="unreadMentionsIndicator"],
 [class*="numberBadge"],
 [class*="lowerBadge"] {
   background-color: var(--nc-accent) !important;
+  color: #000 !important;
+}
+[class*="numberBadge"] *,
+[class*="lowerBadge"] * {
   color: #000 !important;
 }
 
@@ -764,3 +797,72 @@ h1, h2, h3 {
   background: var(--nc-accent);
   color: #000;
 }
+
+/* ============================================================
+   13. CORRECTIFS
+   ============================================================ */
+
+/* Barres "NOUVEAU" (haut/bas de la liste des serveurs) : verre sombre + texte blanc lisible */
+[class*="unreadMentionsIndicator"] {
+  background: rgba(8, 14, 26, 0.88) !important;
+  border: 1px solid var(--nc-accent) !important;
+  border-radius: 10px !important;
+  color: #ffffff !important;
+  box-shadow: none !important;
+  overflow: hidden;
+}
+[class*="unreadMentionsIndicator"] *,
+[class*="unreadMentionsIndicator"] [class*="text"] {
+  color: #ffffff !important;
+  background: transparent !important;
+}
+[class*="unreadMentionsIndicator"] svg,
+[class*="unreadMentionsIndicator"] path {
+  fill: #ffffff !important;
+}
+
+/* Boutons pleins : texte noir sur accent clair, quelle que soit la classe utilisée */
+button[class*="colorBrand"][class*="lookFilled"],
+button[class*="lookFilled"][class*="colorBrand"],
+[class*="button_"][class*="lookFilled"][class*="colorBrand"],
+[class*="button_"][class*="colorBrand"] {
+  background-color: var(--nc-accent) !important;
+  color: #000000 !important;
+}
+button[class*="colorBrand"] *,
+[class*="button_"][class*="colorBrand"] * {
+  color: #000000 !important;
+}
+
+/* Icône de serveur sélectionnée / bouton Accueil */
+[class*="selected_"] [class*="icon_"][class*="guild"],
+[class*="wrapper_"][class*="selected"] [class*="childWrapper"] {
+  background-color: var(--nc-accent) !important;
+  color: #000000 !important;
+}
+
+/* Rien ne doit déborder sur le bord gauche de la fenêtre (restes de salons visibles) */
+html, body, #app-mount {
+  overflow: hidden !important;
+}
+nav[class*="guilds"],
+[class*="guilds_"],
+[class*="wrapper_"][class*="guilds"] {
+  overflow-x: hidden !important;
+}
+
+/* Liste des MP : le texte ne doit pas passer sous la zone vocale */
+[class*="privateChannels"] [class*="scroller"] {
+  padding-bottom: 12px;
+}
+
+/* Cartes "En ligne / Activité" à droite : verre un peu plus sombre */
+[class*="activityFeed"] [class*="card_"],
+[class*="nowPlayingColumn"] [class*="card_"],
+[class*="nowPlayingColumn"] [class*="container_"] {
+  background: rgba(0, 0, 0, 0.32) !important;
+  border-color: rgba(255, 255, 255, 0.10) !important;
+}
+
+/* Étoiles un peu moins agressives derrière le texte */
+#app-mount::before { opacity: .75; }
