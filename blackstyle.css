@@ -1,0 +1,943 @@
+/**
+ * @name Nightcore Starry
+ * @author Toi
+ * @description Discord 100% transparent avec ciel étoilé et étoiles filantes (inspiré du thème StarryNight de Spotify). CSS pur, sans JS.
+ * @version 1.0
+ */
+
+@import url("https://fonts.googleapis.com/css?family=Livvic&display=swap");
+
+/* ============================================================
+   1. COULEURS (modifie ici)
+   ============================================================ */
+:root {
+  --nc-sky-top: #000000;
+  --nc-sky-bottom: #050608;
+  --nc-accent: #ffffff;
+  --nc-accent-soft: rgba(255, 255, 255, 0.12);
+  --nc-glass: rgba(0, 0, 0, 0.45);          /* panneaux "verre" */
+  --nc-glass-strong: rgba(0, 0, 0, 0.85); /* menus / popouts / modals */
+  --nc-text: #ffffff;
+  --nc-subtext: #adb5bd;
+  --nc-star: #ffffff;
+  --nc-shooting: #ffffff;
+}
+
+/* ============================================================
+   2. FOND : CIEL
+   ============================================================ */
+html {
+  background: linear-gradient(180deg, var(--nc-sky-top) 0%, var(--nc-sky-bottom) 100%) fixed !important;
+  background-color: var(--nc-sky-top) !important;
+}
+
+body {
+  background: transparent !important;
+  font-family: "Livvic", "gg sans", sans-serif;
+}
+
+#app-mount {
+  position: relative;
+  z-index: 1;
+  background: transparent !important;
+}
+
+/* ============================================================
+   3. ÉTOILES (CSS pur)
+   ============================================================ */
+
+/* Étoiles fixes */
+#app-mount::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image:
+    radial-gradient(1px 1px at 63.9% 2.5%, rgba(255,255,255,0.7) 50%, transparent 52%),
+    radial-gradient(2px 2px at 22.3% 73.6%, rgba(255,255,255,0.5) 50%, transparent 52%),
+    radial-gradient(1px 1px at 59.0% 3.2%, rgba(255,255,255,0.7) 50%, transparent 52%),
+    radial-gradient(2px 2px at 23.3% 60.2%, rgba(255,255,255,0.7) 50%, transparent 52%),
+    radial-gradient(1.5px 1.5px at 71.6% 70.1%, rgba(255,255,255,0.7) 50%, transparent 52%),
+    radial-gradient(1px 1px at 44.9% 27.8%, rgba(255,255,255,0.7) 50%, transparent 52%),
+    radial-gradient(1px 1px at 69.8% 34.0%, rgba(255,255,255,0.7) 50%, transparent 52%),
+    radial-gradient(1px 1px at 95.7% 33.7%, rgba(255,255,255,1) 50%, transparent 52%),
+    radial-gradient(2px 2px at 9.7% 84.7%, rgba(255,255,255,0.9) 50%, transparent 52%),
+    radial-gradient(2px 2px at 80.7% 73.0%, rgba(255,255,255,0.5) 50%, transparent 52%),
+    radial-gradient(2px 2px at 97.3% 37.9%, rgba(255,255,255,0.9) 50%, transparent 52%),
+    radial-gradient(1px 1px at 82.9% 61.9%, rgba(255,255,255,0.7) 50%, transparent 52%),
+    radial-gradient(1px 1px at 70.5% 4.6%, rgba(255,255,255,0.9) 50%, transparent 52%),
+    radial-gradient(1px 1px at 98.5% 85.5%, rgba(255,255,255,1) 50%, transparent 52%),
+    radial-gradient(1px 1px at 27.8% 63.6%, rgba(255,255,255,0.7) 50%, transparent 52%),
+    radial-gradient(1px 1px at 37.0% 21.0%, rgba(255,255,255,0.5) 50%, transparent 52%),
+    radial-gradient(1px 1px at 60.9% 17.1%, rgba(255,255,255,0.7) 50%, transparent 52%),
+    radial-gradient(2px 2px at 46.2% 27.0%, rgba(255,255,255,0.7) 50%, transparent 52%),
+    radial-gradient(1px 1px at 68.5% 84.3%, rgba(255,255,255,0.7) 50%, transparent 52%),
+    radial-gradient(1.5px 1.5px at 82.2% 80.5%, rgba(255,255,255,0.9) 50%, transparent 52%),
+    radial-gradient(2px 2px at 6.6% 91.3%, rgba(255,255,255,0.9) 50%, transparent 52%),
+    radial-gradient(1.5px 1.5px at 21.3% 49.9%, rgba(255,255,255,0.7) 50%, transparent 52%),
+    radial-gradient(2px 2px at 26.5% 24.7%, rgba(255,255,255,0.9) 50%, transparent 52%),
+    radial-gradient(2px 2px at 74.7% 42.8%, rgba(255,255,255,1) 50%, transparent 52%),
+    radial-gradient(1px 1px at 36.2% 99.7%, rgba(255,255,255,1) 50%, transparent 52%),
+    radial-gradient(1px 1px at 9.1% 4.7%, rgba(255,255,255,0.7) 50%, transparent 52%),
+    radial-gradient(1.5px 1.5px at 62.7% 79.2%, rgba(255,255,255,0.5) 50%, transparent 52%),
+    radial-gradient(1.5px 1.5px at 38.5% 59.6%, rgba(255,255,255,0.9) 50%, transparent 52%),
+    radial-gradient(1px 1px at 97.1% 86.1%, rgba(255,255,255,0.5) 50%, transparent 52%),
+    radial-gradient(1px 1px at 68.2% 53.7%, rgba(255,255,255,0.9) 50%, transparent 52%),
+    radial-gradient(1.5px 1.5px at 11.2% 43.5%, rgba(255,255,255,0.5) 50%, transparent 52%),
+    radial-gradient(1px 1px at 95.4% 87.6%, rgba(255,255,255,0.7) 50%, transparent 52%),
+    radial-gradient(1px 1px at 50.8% 10.6%, rgba(255,255,255,0.7) 50%, transparent 52%),
+    radial-gradient(2px 2px at 15.3% 76.3%, rgba(255,255,255,0.5) 50%, transparent 52%),
+    radial-gradient(1px 1px at 59.9% 48.9%, rgba(255,255,255,0.9) 50%, transparent 52%),
+    radial-gradient(1px 1px at 87.9% 83.2%, rgba(255,255,255,0.7) 50%, transparent 52%),
+    radial-gradient(1px 1px at 5.8% 87.8%, rgba(255,255,255,0.5) 50%, transparent 52%),
+    radial-gradient(2px 2px at 73.2% 81.6%, rgba(255,255,255,0.7) 50%, transparent 52%),
+    radial-gradient(2px 2px at 12.8% 47.5%, rgba(255,255,255,0.7) 50%, transparent 52%),
+    radial-gradient(1.5px 1.5px at 26.5% 87.2%, rgba(255,255,255,0.7) 50%, transparent 52%),
+    radial-gradient(1px 1px at 92.9% 75.5%, rgba(255,255,255,0.9) 50%, transparent 52%),
+    radial-gradient(1px 1px at 39.9% 67.2%, rgba(255,255,255,1) 50%, transparent 52%),
+    radial-gradient(1px 1px at 90.0% 45.1%, rgba(255,255,255,0.7) 50%, transparent 52%),
+    radial-gradient(2px 2px at 6.4% 2.1%, rgba(255,255,255,0.7) 50%, transparent 52%),
+    radial-gradient(1px 1px at 58.8% 0.7%, rgba(255,255,255,0.7) 50%, transparent 52%),
+    radial-gradient(1px 1px at 6.7% 3.1%, rgba(255,255,255,0.5) 50%, transparent 52%),
+    radial-gradient(1.5px 1.5px at 51.4% 27.8%, rgba(255,255,255,0.7) 50%, transparent 52%),
+    radial-gradient(2px 2px at 53.9% 72.3%, rgba(255,255,255,1) 50%, transparent 52%),
+    radial-gradient(1.5px 1.5px at 24.3% 47.3%, rgba(255,255,255,0.7) 50%, transparent 52%),
+    radial-gradient(1px 1px at 9.4% 65.9%, rgba(255,255,255,1) 50%, transparent 52%),
+    radial-gradient(1px 1px at 41.1% 86.4%, rgba(255,255,255,0.5) 50%, transparent 52%),
+    radial-gradient(1px 1px at 6.1% 72.8%, rgba(255,255,255,0.7) 50%, transparent 52%),
+    radial-gradient(1px 1px at 19.2% 53.6%, rgba(255,255,255,1) 50%, transparent 52%),
+    radial-gradient(1px 1px at 18.3% 46.3%, rgba(255,255,255,1) 50%, transparent 52%),
+    radial-gradient(1px 1px at 80.8% 85.6%, rgba(255,255,255,0.5) 50%, transparent 52%),
+    radial-gradient(1px 1px at 65.2% 54.1%, rgba(255,255,255,0.5) 50%, transparent 52%),
+    radial-gradient(1px 1px at 92.6% 84.9%, rgba(255,255,255,1) 50%, transparent 52%),
+    radial-gradient(1.5px 1.5px at 48.6% 21.4%, rgba(255,255,255,0.5) 50%, transparent 52%),
+    radial-gradient(1.5px 1.5px at 16.5% 0.2%, rgba(255,255,255,0.9) 50%, transparent 52%),
+    radial-gradient(1px 1px at 92.7% 78.5%, rgba(255,255,255,1) 50%, transparent 52%),
+    radial-gradient(2px 2px at 69.7% 73.1%, rgba(255,255,255,1) 50%, transparent 52%),
+    radial-gradient(1px 1px at 15.5% 29.7%, rgba(255,255,255,0.5) 50%, transparent 52%),
+    radial-gradient(2px 2px at 74.8% 5.7%, rgba(255,255,255,1) 50%, transparent 52%),
+    radial-gradient(1px 1px at 50.3% 85.3%, rgba(255,255,255,0.5) 50%, transparent 52%),
+    radial-gradient(1px 1px at 96.1% 8.0%, rgba(255,255,255,0.5) 50%, transparent 52%),
+    radial-gradient(1px 1px at 59.5% 67.5%, rgba(255,255,255,1) 50%, transparent 52%),
+    radial-gradient(1px 1px at 12.0% 89.0%, rgba(255,255,255,0.5) 50%, transparent 52%),
+    radial-gradient(2px 2px at 61.9% 41.9%, rgba(255,255,255,0.9) 50%, transparent 52%),
+    radial-gradient(1px 1px at 93.5% 20.4%, rgba(255,255,255,0.7) 50%, transparent 52%),
+    radial-gradient(1px 1px at 26.6% 13.1%, rgba(255,255,255,1) 50%, transparent 52%),
+    radial-gradient(1px 1px at 31.6% 75.2%, rgba(255,255,255,0.5) 50%, transparent 52%),
+    radial-gradient(1px 1px at 45.8% 99.8%, rgba(255,255,255,0.5) 50%, transparent 52%),
+    radial-gradient(1px 1px at 53.8% 50.6%, rgba(255,255,255,0.9) 50%, transparent 52%),
+    radial-gradient(1px 1px at 88.1% 87.9%, rgba(255,255,255,0.9) 50%, transparent 52%),
+    radial-gradient(1px 1px at 15.8% 83.4%, rgba(255,255,255,0.5) 50%, transparent 52%),
+    radial-gradient(1px 1px at 66.8% 55.5%, rgba(255,255,255,0.7) 50%, transparent 52%),
+    radial-gradient(2px 2px at 26.4% 89.0%, rgba(255,255,255,0.7) 50%, transparent 52%),
+    radial-gradient(1px 1px at 27.2% 60.5%, rgba(255,255,255,0.7) 50%, transparent 52%),
+    radial-gradient(2px 2px at 68.7% 85.3%, rgba(255,255,255,1) 50%, transparent 52%),
+    radial-gradient(1px 1px at 25.1% 90.8%, rgba(255,255,255,0.5) 50%, transparent 52%),
+    radial-gradient(1px 1px at 63.4% 82.9%, rgba(255,255,255,0.5) 50%, transparent 52%),
+    radial-gradient(1px 1px at 33.4% 13.1%, rgba(255,255,255,0.7) 50%, transparent 52%),
+    radial-gradient(1.5px 1.5px at 74.1% 55.2%, rgba(255,255,255,0.5) 50%, transparent 52%),
+    radial-gradient(1px 1px at 11.2% 94.5%, rgba(255,255,255,0.5) 50%, transparent 52%),
+    radial-gradient(1px 1px at 83.5% 58.3%, rgba(255,255,255,1) 50%, transparent 52%),
+    radial-gradient(1px 1px at 12.7% 30.8%, rgba(255,255,255,0.9) 50%, transparent 52%),
+    radial-gradient(1px 1px at 21.0% 25.0%, rgba(255,255,255,0.9) 50%, transparent 52%),
+    radial-gradient(1.5px 1.5px at 78.0% 88.4%, rgba(255,255,255,0.7) 50%, transparent 52%),
+    radial-gradient(1px 1px at 92.6% 23.7%, rgba(255,255,255,0.7) 50%, transparent 52%),
+    radial-gradient(1px 1px at 88.1% 2.5%, rgba(255,255,255,1) 50%, transparent 52%),
+    radial-gradient(1px 1px at 80.2% 86.4%, rgba(255,255,255,0.9) 50%, transparent 52%),
+    radial-gradient(1.5px 1.5px at 15.9% 70.1%, rgba(255,255,255,0.5) 50%, transparent 52%),
+    radial-gradient(1.5px 1.5px at 85.9% 22.2%, rgba(255,255,255,0.9) 50%, transparent 52%),
+    radial-gradient(1px 1px at 30.5% 79.5%, rgba(255,255,255,0.7) 50%, transparent 52%),
+    radial-gradient(1px 1px at 2.4% 19.3%, rgba(255,255,255,0.9) 50%, transparent 52%),
+    radial-gradient(1px 1px at 86.4% 96.7%, rgba(255,255,255,0.9) 50%, transparent 52%),
+    radial-gradient(2px 2px at 64.1% 40.0%, rgba(255,255,255,0.9) 50%, transparent 52%),
+    radial-gradient(1px 1px at 93.9% 11.5%, rgba(255,255,255,0.7) 50%, transparent 52%),
+    radial-gradient(1px 1px at 58.1% 98.4%, rgba(255,255,255,0.5) 50%, transparent 52%),
+    radial-gradient(1px 1px at 59.7% 34.6%, rgba(255,255,255,1) 50%, transparent 52%),
+    radial-gradient(1.5px 1.5px at 60.6% 51.1%, rgba(255,255,255,0.7) 50%, transparent 52%),
+    radial-gradient(1px 1px at 25.5% 70.9%, rgba(255,255,255,0.7) 50%, transparent 52%),
+    radial-gradient(1px 1px at 36.4% 7.0%, rgba(255,255,255,0.9) 50%, transparent 52%),
+    radial-gradient(1px 1px at 66.3% 12.5%, rgba(255,255,255,0.9) 50%, transparent 52%),
+    radial-gradient(1px 1px at 66.7% 32.6%, rgba(255,255,255,0.7) 50%, transparent 52%),
+    radial-gradient(1.5px 1.5px at 19.2% 66.5%, rgba(255,255,255,0.7) 50%, transparent 52%),
+    radial-gradient(2px 2px at 61.6% 30.1%, rgba(255,255,255,0.5) 50%, transparent 52%),
+    radial-gradient(2px 2px at 30.4% 21.0%, rgba(255,255,255,0.9) 50%, transparent 52%),
+    radial-gradient(1px 1px at 46.5% 44.2%, rgba(255,255,255,1) 50%, transparent 52%),
+    radial-gradient(1px 1px at 79.4% 96.0%, rgba(255,255,255,0.5) 50%, transparent 52%),
+    radial-gradient(2px 2px at 28.4% 66.4%, rgba(255,255,255,0.9) 50%, transparent 52%),
+    radial-gradient(1px 1px at 9.3% 95.2%, rgba(255,255,255,0.9) 50%, transparent 52%),
+    radial-gradient(1px 1px at 22.5% 19.9%, rgba(255,255,255,0.5) 50%, transparent 52%),
+    radial-gradient(1px 1px at 24.5% 47.5%, rgba(255,255,255,1) 50%, transparent 52%),
+    radial-gradient(1px 1px at 41.4% 63.0%, rgba(255,255,255,1) 50%, transparent 52%),
+    radial-gradient(1px 1px at 49.4% 24.4%, rgba(255,255,255,0.5) 50%, transparent 52%),
+    radial-gradient(2px 2px at 77.8% 21.9%, rgba(255,255,255,1) 50%, transparent 52%),
+    radial-gradient(1px 1px at 5.0% 24.9%, rgba(255,255,255,1) 50%, transparent 52%),
+    radial-gradient(2px 2px at 13.3% 46.5%, rgba(255,255,255,0.9) 50%, transparent 52%),
+    radial-gradient(2px 2px at 95.0% 89.1%, rgba(255,255,255,1) 50%, transparent 52%),
+    radial-gradient(1px 1px at 83.1% 54.8%, rgba(255,255,255,1) 50%, transparent 52%),
+    radial-gradient(1px 1px at 45.0% 75.2%, rgba(255,255,255,1) 50%, transparent 52%),
+    radial-gradient(1px 1px at 62.7% 27.5%, rgba(255,255,255,0.9) 50%, transparent 52%),
+    radial-gradient(2px 2px at 23.4% 33.6%, rgba(255,255,255,0.5) 50%, transparent 52%),
+    radial-gradient(1px 1px at 13.8% 23.1%, rgba(255,255,255,0.7) 50%, transparent 52%),
+    radial-gradient(2px 2px at 6.4% 40.8%, rgba(255,255,255,1) 50%, transparent 52%),
+    radial-gradient(1.5px 1.5px at 41.6% 20.7%, rgba(255,255,255,1) 50%, transparent 52%),
+    radial-gradient(1px 1px at 90.5% 58.4%, rgba(255,255,255,1) 50%, transparent 52%),
+    radial-gradient(1px 1px at 47.7% 94.3%, rgba(255,255,255,1) 50%, transparent 52%),
+    radial-gradient(1.5px 1.5px at 85.3% 95.3%, rgba(255,255,255,0.7) 50%, transparent 52%),
+    radial-gradient(1.5px 1.5px at 48.8% 27.3%, rgba(255,255,255,0.5) 50%, transparent 52%),
+    radial-gradient(1.5px 1.5px at 38.9% 66.9%, rgba(255,255,255,0.7) 50%, transparent 52%),
+    radial-gradient(2px 2px at 84.1% 92.0%, rgba(255,255,255,0.5) 50%, transparent 52%),
+    radial-gradient(1px 1px at 90.7% 59.2%, rgba(255,255,255,0.5) 50%, transparent 52%),
+    radial-gradient(1.5px 1.5px at 64.3% 13.6%, rgba(255,255,255,0.7) 50%, transparent 52%),
+    radial-gradient(1px 1px at 5.0% 37.9%, rgba(255,255,255,1) 50%, transparent 52%),
+    radial-gradient(1.5px 1.5px at 32.7% 76.1%, rgba(255,255,255,0.9) 50%, transparent 52%),
+    radial-gradient(1px 1px at 75.2% 83.2%, rgba(255,255,255,0.5) 50%, transparent 52%),
+    radial-gradient(1px 1px at 47.0% 74.9%, rgba(255,255,255,0.9) 50%, transparent 52%),
+    radial-gradient(1px 1px at 22.4% 6.9%, rgba(255,255,255,0.5) 50%, transparent 52%),
+    radial-gradient(1px 1px at 95.0% 19.9%, rgba(255,255,255,0.7) 50%, transparent 52%),
+    radial-gradient(1px 1px at 23.9% 47.4%, rgba(255,255,255,0.7) 50%, transparent 52%),
+    radial-gradient(1px 1px at 46.5% 25.6%, rgba(255,255,255,0.7) 50%, transparent 52%),
+    radial-gradient(1px 1px at 60.6% 96.4%, rgba(255,255,255,0.7) 50%, transparent 52%),
+    radial-gradient(1px 1px at 96.5% 10.8%, rgba(255,255,255,0.9) 50%, transparent 52%),
+    radial-gradient(1.5px 1.5px at 57.6% 90.8%, rgba(255,255,255,1) 50%, transparent 52%),
+    radial-gradient(2px 2px at 94.1% 19.8%, rgba(255,255,255,0.7) 50%, transparent 52%),
+    radial-gradient(2px 2px at 10.2% 77.2%, rgba(255,255,255,0.5) 50%, transparent 52%),
+    radial-gradient(1px 1px at 79.6% 56.6%, rgba(255,255,255,0.9) 50%, transparent 52%),
+    radial-gradient(1px 1px at 53.3% 66.2%, rgba(255,255,255,0.9) 50%, transparent 52%),
+    radial-gradient(1.5px 1.5px at 1.3% 42.0%, rgba(255,255,255,0.5) 50%, transparent 52%),
+    radial-gradient(1.5px 1.5px at 43.4% 36.2%, rgba(255,255,255,0.7) 50%, transparent 52%),
+    radial-gradient(1px 1px at 43.5% 73.4%, rgba(255,255,255,1) 50%, transparent 52%),
+    radial-gradient(2px 2px at 46.5% 82.6%, rgba(255,255,255,0.9) 50%, transparent 52%),
+    radial-gradient(1px 1px at 32.2% 24.5%, rgba(255,255,255,0.9) 50%, transparent 52%),
+    radial-gradient(1.5px 1.5px at 88.2% 24.4%, rgba(255,255,255,1) 50%, transparent 52%),
+    radial-gradient(1px 1px at 33.6% 49.4%, rgba(255,255,255,0.7) 50%, transparent 52%),
+    radial-gradient(1px 1px at 48.8% 35.5%, rgba(255,255,255,0.9) 50%, transparent 52%),
+    radial-gradient(1px 1px at 28.0% 59.6%, rgba(255,255,255,0.5) 50%, transparent 52%),
+    radial-gradient(1px 1px at 51.7% 19.1%, rgba(255,255,255,1) 50%, transparent 52%);
+}
+
+/* Étoiles qui scintillent - groupe A */
+#app-mount::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image:
+    radial-gradient(3px 3px at 48.9% 75.8%, rgba(255,255,255,1) 35%, rgba(255,255,255,.28) 60%, transparent 100%),
+    radial-gradient(3px 3px at 44.8% 1.7%, rgba(255,255,255,1) 35%, rgba(255,255,255,.28) 60%, transparent 100%),
+    radial-gradient(3px 3px at 40.4% 24.3%, rgba(255,255,255,1) 35%, rgba(255,255,255,.28) 60%, transparent 100%),
+    radial-gradient(3px 3px at 55.3% 34.4%, rgba(255,255,255,1) 35%, rgba(255,255,255,.28) 60%, transparent 100%),
+    radial-gradient(3px 3px at 70.3% 27.1%, rgba(255,255,255,1) 35%, rgba(255,255,255,.28) 60%, transparent 100%),
+    radial-gradient(2px 2px at 12.1% 19.3%, rgba(255,255,255,1) 35%, rgba(255,255,255,.28) 60%, transparent 100%),
+    radial-gradient(3px 3px at 19.2% 73.9%, rgba(255,255,255,1) 35%, rgba(255,255,255,.28) 60%, transparent 100%),
+    radial-gradient(3px 3px at 98.1% 83.3%, rgba(255,255,255,1) 35%, rgba(255,255,255,.28) 60%, transparent 100%),
+    radial-gradient(2px 2px at 36.1% 30.2%, rgba(255,255,255,1) 35%, rgba(255,255,255,.28) 60%, transparent 100%),
+    radial-gradient(3px 3px at 4.6% 5.5%, rgba(255,255,255,1) 35%, rgba(255,255,255,.28) 60%, transparent 100%),
+    radial-gradient(2px 2px at 63.8% 75.3%, rgba(255,255,255,1) 35%, rgba(255,255,255,.28) 60%, transparent 100%),
+    radial-gradient(3px 3px at 57.4% 46.9%, rgba(255,255,255,1) 35%, rgba(255,255,255,.28) 60%, transparent 100%),
+    radial-gradient(3px 3px at 18.4% 5.1%, rgba(255,255,255,1) 35%, rgba(255,255,255,.28) 60%, transparent 100%),
+    radial-gradient(2px 2px at 82.2% 40.1%, rgba(255,255,255,1) 35%, rgba(255,255,255,.28) 60%, transparent 100%),
+    radial-gradient(3px 3px at 15.2% 81.1%, rgba(255,255,255,1) 35%, rgba(255,255,255,.28) 60%, transparent 100%),
+    radial-gradient(3px 3px at 99.4% 11.8%, rgba(255,255,255,1) 35%, rgba(255,255,255,.28) 60%, transparent 100%),
+    radial-gradient(3px 3px at 77.6% 38.0%, rgba(255,255,255,1) 35%, rgba(255,255,255,.28) 60%, transparent 100%),
+    radial-gradient(3px 3px at 86.0% 99.0%, rgba(255,255,255,1) 35%, rgba(255,255,255,.28) 60%, transparent 100%),
+    radial-gradient(2px 2px at 61.0% 74.0%, rgba(255,255,255,1) 35%, rgba(255,255,255,.28) 60%, transparent 100%),
+    radial-gradient(2px 2px at 26.5% 8.1%, rgba(255,255,255,1) 35%, rgba(255,255,255,.28) 60%, transparent 100%),
+    radial-gradient(3px 3px at 55.2% 15.7%, rgba(255,255,255,1) 35%, rgba(255,255,255,.28) 60%, transparent 100%),
+    radial-gradient(2px 2px at 68.9% 47.0%, rgba(255,255,255,1) 35%, rgba(255,255,255,.28) 60%, transparent 100%),
+    radial-gradient(3px 3px at 28.8% 28.3%, rgba(255,255,255,1) 35%, rgba(255,255,255,.28) 60%, transparent 100%),
+    radial-gradient(2px 2px at 68.7% 92.4%, rgba(255,255,255,1) 35%, rgba(255,255,255,.28) 60%, transparent 100%),
+    radial-gradient(2px 2px at 11.5% 22.5%, rgba(255,255,255,1) 35%, rgba(255,255,255,.28) 60%, transparent 100%),
+    radial-gradient(2px 2px at 82.7% 7.1%, rgba(255,255,255,1) 35%, rgba(255,255,255,.28) 60%, transparent 100%),
+    radial-gradient(3px 3px at 59.5% 82.4%, rgba(255,255,255,1) 35%, rgba(255,255,255,.28) 60%, transparent 100%),
+    radial-gradient(3px 3px at 12.4% 68.9%, rgba(255,255,255,1) 35%, rgba(255,255,255,.28) 60%, transparent 100%),
+    radial-gradient(2px 2px at 50.0% 49.4%, rgba(255,255,255,1) 35%, rgba(255,255,255,.28) 60%, transparent 100%),
+    radial-gradient(3px 3px at 88.9% 73.5%, rgba(255,255,255,1) 35%, rgba(255,255,255,.28) 60%, transparent 100%),
+    radial-gradient(2px 2px at 9.1% 96.2%, rgba(255,255,255,1) 35%, rgba(255,255,255,.28) 60%, transparent 100%),
+    radial-gradient(2px 2px at 57.6% 76.3%, rgba(255,255,255,1) 35%, rgba(255,255,255,.28) 60%, transparent 100%),
+    radial-gradient(3px 3px at 51.9% 44.2%, rgba(255,255,255,1) 35%, rgba(255,255,255,.28) 60%, transparent 100%),
+    radial-gradient(3px 3px at 99.7% 43.6%, rgba(255,255,255,1) 35%, rgba(255,255,255,.28) 60%, transparent 100%),
+    radial-gradient(3px 3px at 47.0% 40.8%, rgba(255,255,255,1) 35%, rgba(255,255,255,.28) 60%, transparent 100%),
+    radial-gradient(3px 3px at 85.8% 33.0%, rgba(255,255,255,1) 35%, rgba(255,255,255,.28) 60%, transparent 100%),
+    radial-gradient(2px 2px at 66.3% 40.0%, rgba(255,255,255,1) 35%, rgba(255,255,255,.28) 60%, transparent 100%),
+    radial-gradient(2px 2px at 8.8% 25.2%, rgba(255,255,255,1) 35%, rgba(255,255,255,.28) 60%, transparent 100%),
+    radial-gradient(2px 2px at 86.5% 82.5%, rgba(255,255,255,1) 35%, rgba(255,255,255,.28) 60%, transparent 100%),
+    radial-gradient(3px 3px at 41.3% 18.8%, rgba(255,255,255,1) 35%, rgba(255,255,255,.28) 60%, transparent 100%);
+  animation: nc-twinkle-a 5s infinite ease-in-out;
+}
+
+/* Étoiles qui scintillent - groupe B */
+html::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(2px 2px at 62.5% 76.0%, rgba(255,255,255,1) 35%, rgba(255,255,255,.28) 60%, transparent 100%),
+    radial-gradient(3px 3px at 54.9% 92.8%, rgba(255,255,255,1) 35%, rgba(255,255,255,.28) 60%, transparent 100%),
+    radial-gradient(2px 2px at 12.1% 97.3%, rgba(255,255,255,1) 35%, rgba(255,255,255,.28) 60%, transparent 100%),
+    radial-gradient(3px 3px at 31.1% 1.4%, rgba(255,255,255,1) 35%, rgba(255,255,255,.28) 60%, transparent 100%),
+    radial-gradient(2px 2px at 22.5% 84.1%, rgba(255,255,255,1) 35%, rgba(255,255,255,.28) 60%, transparent 100%),
+    radial-gradient(2px 2px at 94.7% 64.8%, rgba(255,255,255,1) 35%, rgba(255,255,255,.28) 60%, transparent 100%),
+    radial-gradient(3px 3px at 93.3% 29.2%, rgba(255,255,255,1) 35%, rgba(255,255,255,.28) 60%, transparent 100%),
+    radial-gradient(2px 2px at 83.5% 98.0%, rgba(255,255,255,1) 35%, rgba(255,255,255,.28) 60%, transparent 100%),
+    radial-gradient(2px 2px at 55.1% 38.4%, rgba(255,255,255,1) 35%, rgba(255,255,255,.28) 60%, transparent 100%),
+    radial-gradient(3px 3px at 27.6% 79.0%, rgba(255,255,255,1) 35%, rgba(255,255,255,.28) 60%, transparent 100%),
+    radial-gradient(2px 2px at 93.4% 50.8%, rgba(255,255,255,1) 35%, rgba(255,255,255,.28) 60%, transparent 100%),
+    radial-gradient(3px 3px at 72.6% 83.7%, rgba(255,255,255,1) 35%, rgba(255,255,255,.28) 60%, transparent 100%),
+    radial-gradient(3px 3px at 44.7% 48.4%, rgba(255,255,255,1) 35%, rgba(255,255,255,.28) 60%, transparent 100%),
+    radial-gradient(2px 2px at 45.5% 32.2%, rgba(255,255,255,1) 35%, rgba(255,255,255,.28) 60%, transparent 100%),
+    radial-gradient(3px 3px at 57.2% 23.4%, rgba(255,255,255,1) 35%, rgba(255,255,255,.28) 60%, transparent 100%),
+    radial-gradient(3px 3px at 31.8% 47.3%, rgba(255,255,255,1) 35%, rgba(255,255,255,.28) 60%, transparent 100%),
+    radial-gradient(2px 2px at 98.8% 79.2%, rgba(255,255,255,1) 35%, rgba(255,255,255,.28) 60%, transparent 100%),
+    radial-gradient(3px 3px at 96.5% 12.6%, rgba(255,255,255,1) 35%, rgba(255,255,255,.28) 60%, transparent 100%),
+    radial-gradient(3px 3px at 87.4% 44.0%, rgba(255,255,255,1) 35%, rgba(255,255,255,.28) 60%, transparent 100%),
+    radial-gradient(2px 2px at 72.2% 41.0%, rgba(255,255,255,1) 35%, rgba(255,255,255,.28) 60%, transparent 100%),
+    radial-gradient(3px 3px at 46.9% 96.9%, rgba(255,255,255,1) 35%, rgba(255,255,255,.28) 60%, transparent 100%),
+    radial-gradient(3px 3px at 65.0% 85.2%, rgba(255,255,255,1) 35%, rgba(255,255,255,.28) 60%, transparent 100%),
+    radial-gradient(3px 3px at 62.7% 88.7%, rgba(255,255,255,1) 35%, rgba(255,255,255,.28) 60%, transparent 100%),
+    radial-gradient(3px 3px at 61.7% 23.5%, rgba(255,255,255,1) 35%, rgba(255,255,255,.28) 60%, transparent 100%),
+    radial-gradient(2px 2px at 74.7% 43.4%, rgba(255,255,255,1) 35%, rgba(255,255,255,.28) 60%, transparent 100%),
+    radial-gradient(2px 2px at 44.4% 69.4%, rgba(255,255,255,1) 35%, rgba(255,255,255,.28) 60%, transparent 100%),
+    radial-gradient(3px 3px at 32.4% 5.6%, rgba(255,255,255,1) 35%, rgba(255,255,255,.28) 60%, transparent 100%),
+    radial-gradient(3px 3px at 43.1% 24.4%, rgba(255,255,255,1) 35%, rgba(255,255,255,.28) 60%, transparent 100%),
+    radial-gradient(3px 3px at 17.0% 7.9%, rgba(255,255,255,1) 35%, rgba(255,255,255,.28) 60%, transparent 100%),
+    radial-gradient(2px 2px at 49.8% 58.3%, rgba(255,255,255,1) 35%, rgba(255,255,255,.28) 60%, transparent 100%),
+    radial-gradient(2px 2px at 63.8% 46.0%, rgba(255,255,255,1) 35%, rgba(255,255,255,.28) 60%, transparent 100%),
+    radial-gradient(2px 2px at 90.1% 67.8%, rgba(255,255,255,1) 35%, rgba(255,255,255,.28) 60%, transparent 100%),
+    radial-gradient(3px 3px at 44.2% 34.6%, rgba(255,255,255,1) 35%, rgba(255,255,255,.28) 60%, transparent 100%),
+    radial-gradient(3px 3px at 69.0% 45.7%, rgba(255,255,255,1) 35%, rgba(255,255,255,.28) 60%, transparent 100%),
+    radial-gradient(2px 2px at 99.9% 85.3%, rgba(255,255,255,1) 35%, rgba(255,255,255,.28) 60%, transparent 100%),
+    radial-gradient(3px 3px at 38.1% 35.9%, rgba(255,255,255,1) 35%, rgba(255,255,255,.28) 60%, transparent 100%),
+    radial-gradient(3px 3px at 2.2% 83.0%, rgba(255,255,255,1) 35%, rgba(255,255,255,.28) 60%, transparent 100%),
+    radial-gradient(2px 2px at 0.8% 86.5%, rgba(255,255,255,1) 35%, rgba(255,255,255,.28) 60%, transparent 100%),
+    radial-gradient(2px 2px at 83.3% 90.3%, rgba(255,255,255,1) 35%, rgba(255,255,255,.28) 60%, transparent 100%),
+    radial-gradient(3px 3px at 21.9% 19.0%, rgba(255,255,255,1) 35%, rgba(255,255,255,.28) 60%, transparent 100%);
+  animation: nc-twinkle-b 6s infinite ease-in-out;
+}
+
+/* Étoiles qui scintillent - groupe C */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(2px 2px at 62.8% 90.3%, rgba(255,255,255,1) 35%, rgba(255,255,255,.28) 60%, transparent 100%),
+    radial-gradient(3px 3px at 78.9% 3.3%, rgba(255,255,255,1) 35%, rgba(255,255,255,.28) 60%, transparent 100%),
+    radial-gradient(3px 3px at 9.0% 29.5%, rgba(255,255,255,1) 35%, rgba(255,255,255,.28) 60%, transparent 100%),
+    radial-gradient(3px 3px at 20.1% 78.7%, rgba(255,255,255,1) 35%, rgba(255,255,255,.28) 60%, transparent 100%),
+    radial-gradient(3px 3px at 83.0% 25.7%, rgba(255,255,255,1) 35%, rgba(255,255,255,.28) 60%, transparent 100%),
+    radial-gradient(2px 2px at 74.7% 33.9%, rgba(255,255,255,1) 35%, rgba(255,255,255,.28) 60%, transparent 100%),
+    radial-gradient(2px 2px at 96.3% 14.1%, rgba(255,255,255,1) 35%, rgba(255,255,255,.28) 60%, transparent 100%),
+    radial-gradient(3px 3px at 96.7% 80.5%, rgba(255,255,255,1) 35%, rgba(255,255,255,.28) 60%, transparent 100%),
+    radial-gradient(2px 2px at 79.1% 1.4%, rgba(255,255,255,1) 35%, rgba(255,255,255,.28) 60%, transparent 100%),
+    radial-gradient(3px 3px at 36.9% 74.9%, rgba(255,255,255,1) 35%, rgba(255,255,255,.28) 60%, transparent 100%),
+    radial-gradient(2px 2px at 82.2% 94.0%, rgba(255,255,255,1) 35%, rgba(255,255,255,.28) 60%, transparent 100%),
+    radial-gradient(3px 3px at 47.1% 62.0%, rgba(255,255,255,1) 35%, rgba(255,255,255,.28) 60%, transparent 100%),
+    radial-gradient(3px 3px at 64.8% 63.5%, rgba(255,255,255,1) 35%, rgba(255,255,255,.28) 60%, transparent 100%),
+    radial-gradient(2px 2px at 64.9% 11.7%, rgba(255,255,255,1) 35%, rgba(255,255,255,.28) 60%, transparent 100%),
+    radial-gradient(2px 2px at 30.4% 49.3%, rgba(255,255,255,1) 35%, rgba(255,255,255,.28) 60%, transparent 100%),
+    radial-gradient(3px 3px at 88.7% 13.6%, rgba(255,255,255,1) 35%, rgba(255,255,255,.28) 60%, transparent 100%),
+    radial-gradient(3px 3px at 67.0% 74.3%, rgba(255,255,255,1) 35%, rgba(255,255,255,.28) 60%, transparent 100%),
+    radial-gradient(3px 3px at 88.5% 65.5%, rgba(255,255,255,1) 35%, rgba(255,255,255,.28) 60%, transparent 100%),
+    radial-gradient(3px 3px at 93.9% 28.0%, rgba(255,255,255,1) 35%, rgba(255,255,255,.28) 60%, transparent 100%),
+    radial-gradient(3px 3px at 44.3% 95.1%, rgba(255,255,255,1) 35%, rgba(255,255,255,.28) 60%, transparent 100%),
+    radial-gradient(3px 3px at 98.1% 36.7%, rgba(255,255,255,1) 35%, rgba(255,255,255,.28) 60%, transparent 100%),
+    radial-gradient(2px 2px at 39.8% 19.0%, rgba(255,255,255,1) 35%, rgba(255,255,255,.28) 60%, transparent 100%),
+    radial-gradient(2px 2px at 9.2% 21.2%, rgba(255,255,255,1) 35%, rgba(255,255,255,.28) 60%, transparent 100%),
+    radial-gradient(2px 2px at 78.7% 24.4%, rgba(255,255,255,1) 35%, rgba(255,255,255,.28) 60%, transparent 100%),
+    radial-gradient(2px 2px at 6.9% 76.5%, rgba(255,255,255,1) 35%, rgba(255,255,255,.28) 60%, transparent 100%),
+    radial-gradient(2px 2px at 81.3% 23.3%, rgba(255,255,255,1) 35%, rgba(255,255,255,.28) 60%, transparent 100%),
+    radial-gradient(2px 2px at 27.7% 98.4%, rgba(255,255,255,1) 35%, rgba(255,255,255,.28) 60%, transparent 100%),
+    radial-gradient(2px 2px at 79.9% 11.0%, rgba(255,255,255,1) 35%, rgba(255,255,255,.28) 60%, transparent 100%),
+    radial-gradient(2px 2px at 1.5% 79.0%, rgba(255,255,255,1) 35%, rgba(255,255,255,.28) 60%, transparent 100%),
+    radial-gradient(2px 2px at 1.6% 26.5%, rgba(255,255,255,1) 35%, rgba(255,255,255,.28) 60%, transparent 100%);
+  animation: nc-twinkle-c 7s infinite ease-in-out;
+}
+
+@keyframes nc-twinkle-a {
+  0%, 100% { opacity: 1; }
+  50% { opacity: .2; }
+}
+@keyframes nc-twinkle-b {
+  0%, 100% { opacity: .25; }
+  50% { opacity: 1; }
+}
+@keyframes nc-twinkle-c {
+  0%, 100% { opacity: .9; }
+  35% { opacity: .15; }
+  70% { opacity: 1; }
+}
+
+/* Étoiles filantes */
+html::after,
+body::before {
+  content: "";
+  position: fixed;
+  z-index: 0;
+  pointer-events: none;
+  width: 300px;
+  height: 2px;
+  border-radius: 2px;
+  transform-origin: left center;
+  background: linear-gradient(270deg, var(--nc-shooting) 0, rgba(255,255,255,.55) 6px, transparent 100%);
+  filter: drop-shadow(0 0 6px rgba(255, 255, 255, .8));
+  opacity: 0;
+}
+
+html::after {
+  top: -4px;
+  right: 15%;
+  animation: nc-shoot 5s linear infinite;
+}
+
+body::before {
+  top: 30%;
+  right: -4px;
+  animation: nc-shoot 6s linear 2.2s infinite;
+}
+
+@keyframes nc-shoot {
+  0%   { transform: rotate(315deg) translateX(0);       opacity: 0; }
+  3%   { opacity: 1; }
+  45%  { opacity: 1; }
+  60%, 100% { transform: rotate(315deg) translateX(-1500px); opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #app-mount::after, html::before, body::after,
+  html::after, body::before { animation: none !important; }
+}
+
+/* ============================================================
+   4. VARIABLES DISCORD -> TOUT TRANSPARENT
+   ============================================================ */
+:root,
+.theme-dark,
+.theme-light,
+.theme-darker,
+.theme-midnight,
+.visual-refresh {
+  --background-primary: transparent !important;
+  --background-secondary: transparent !important;
+  --background-secondary-alt: transparent !important;
+  --background-tertiary: transparent !important;
+  --background-accent: var(--nc-glass) !important;
+  --background-floating: var(--nc-glass-strong) !important;
+  --background-nested-floating: var(--nc-glass-strong) !important;
+  --background-mobile-primary: transparent !important;
+  --background-mobile-secondary: transparent !important;
+  --background-message-hover: rgba(255, 255, 255, 0.04) !important;
+  --background-modifier-hover: rgba(255, 255, 255, 0.07) !important;
+  --background-modifier-active: rgba(255, 255, 255, 0.12) !important;
+  --background-modifier-selected: var(--nc-accent-soft) !important;
+  --background-modifier-accent: rgba(255, 255, 255, 0.08) !important;
+  --channeltextarea-background: rgba(0, 0, 0, 0.30) !important;
+  --chat-background: transparent !important;
+  --chat-background-default: transparent !important;
+  --deprecated-card-bg: var(--nc-glass) !important;
+  --deprecated-card-editable-bg: var(--nc-glass) !important;
+  --deprecated-store-bg: transparent !important;
+  --deprecated-quickswitcher-input-background: var(--nc-glass) !important;
+  --deprecated-text-input-bg: var(--nc-glass) !important;
+  --deprecated-text-input-border: transparent !important;
+  --input-background: var(--nc-glass) !important;
+  --scrollbar-thin-thumb: var(--nc-accent) !important;
+  --scrollbar-thin-track: transparent !important;
+  --scrollbar-auto-thumb: var(--nc-accent) !important;
+  --scrollbar-auto-track: transparent !important;
+  --header-primary: var(--nc-text) !important;
+  --header-secondary: var(--nc-subtext) !important;
+  --text-normal: var(--nc-text) !important;
+  --text-muted: var(--nc-subtext) !important;
+  --interactive-normal: #ffffff !important;
+  --interactive-hover: #ffffff !important;
+  --interactive-active: #ffffff !important;
+  --channels-default: #d6dde4 !important;
+  --brand-500: var(--nc-accent) !important;
+  --brand-experiment: var(--nc-accent) !important;
+  --brand-experiment-560: var(--nc-accent) !important;
+  --brand-360: var(--nc-accent) !important;
+  --brand-400: var(--nc-accent) !important;
+  --brand-430: var(--nc-accent) !important;
+  --brand-530: #d9d9d9 !important;
+  --brand-560: #bfbfbf !important;
+  --brand-600: #a6a6a6 !important;
+  --brand-630: #8c8c8c !important;
+  --brand-660: #737373 !important;
+  --brand-700: #595959 !important;
+  --button-filled-brand-background: rgba(255, 255, 255, 0.08) !important;
+  --button-filled-brand-background-hover: rgba(255, 255, 255, 0.15) !important;
+  --button-filled-brand-background-active: rgba(255, 255, 255, 0.21) !important;
+  --button-filled-brand-text: #ffffff !important;
+  --button-filled-brand-border: rgba(255, 255, 255, 0.3) !important;
+  --button-outline-brand-text: var(--nc-accent) !important;
+  --button-outline-brand-border: var(--nc-accent) !important;
+  --button-secondary-background: rgba(255, 255, 255, 0.10) !important;
+  --button-secondary-background-hover: rgba(255, 255, 255, 0.18) !important;
+  --control-brand-foreground: var(--nc-accent) !important;
+  --control-brand-foreground-new: var(--nc-accent) !important;
+  --text-brand: var(--nc-accent) !important;
+  --text-link: var(--nc-accent) !important;
+  --focus-primary: var(--nc-accent) !important;
+
+  /* Discord "refresh" récent */
+  --background-base-lowest: transparent !important;
+  --background-base-lower: transparent !important;
+  --background-base-low: transparent !important;
+  --background-surface-high: var(--nc-glass) !important;
+  --background-surface-higher: var(--nc-glass) !important;
+  --background-surface-highest: var(--nc-glass-strong) !important;
+  --bg-base-primary: transparent !important;
+  --bg-base-secondary: transparent !important;
+  --bg-base-tertiary: transparent !important;
+  --bg-surface-overlay: var(--nc-glass-strong) !important;
+  --bg-surface-raised: var(--nc-glass) !important;
+  --bg-overlay-1: transparent !important;
+  --bg-overlay-2: transparent !important;
+  --bg-overlay-3: transparent !important;
+  --bg-overlay-4: transparent !important;
+  --bg-overlay-5: transparent !important;
+  --bg-overlay-6: transparent !important;
+  --bg-overlay-app-frame: transparent !important;
+  --bg-overlay-chat: transparent !important;
+  --bg-overlay-floating: var(--nc-glass-strong) !important;
+  --app-frame-background: transparent !important;
+  --app-frame-border: transparent !important;
+  --custom-app-top-bar-height: 32px;
+}
+
+/* ============================================================
+   5. STRUCTURE PRINCIPALE : tout en transparent
+   ============================================================ */
+[class*="appMount"],
+[class*="app_"],
+[class*="bg_"],
+[class*="layers_"],
+[class*="layer_"]:not([class*="layerContainer"]),
+[class*="appAsidePanelWrapper"],
+[class*="notAppAsidePanel"],
+[class*="base_"],
+[class*="content_"]:not([class*="messageContent"]),
+[class*="sidebar_"],
+[class*="sidebarList"],
+[class*="sidebarListRounded"],
+[class*="chat_"],
+[class*="chatContent"],
+[class*="container_"][class*="flexible"],
+[class*="guilds_"],
+[class*="guildsWrapper"],
+[class*="wrapper_"][class*="guilds"],
+[class*="privateChannels"],
+[class*="scroller_"],
+[class*="members_"],
+[class*="membersWrap"],
+[class*="member_"],
+[class*="panels_"],
+[class*="container_"][class*="panel"],
+[class*="channelTextArea"],
+[class*="titleBar"],
+[class*="bar_"][class*="title"],
+[class*="typeWindows"],
+[class*="typeMacOS"],
+[class*="toolbar_"],
+[class*="searchBar"],
+[class*="title_"][class*="chat"],
+[class*="upperContainer"],
+[class*="headerBar"],
+[class*="theme-dark"] [class*="container_"],
+[class*="messagesWrapper"],
+[class*="scrollerBase"],
+[class*="form_"],
+[class*="channelTextArea"] > [class*="scrollableContainer"] {
+  background: transparent !important;
+  background-color: transparent !important;
+  box-shadow: none !important;
+}
+
+/* Barre de titre du haut + séparateurs */
+[class*="bar_"],
+[class*="titleBarBg"],
+[class*="header_"][class*="chat"],
+section[class*="title_"] {
+  background: transparent !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+}
+
+/* Séparateurs / bordures */
+[class*="divider"],
+[class*="newMessagesBar"] + [class*="divider"] {
+  border-color: rgba(255, 255, 255, 0.07);
+}
+[class*="sidebar_"],
+[class*="chat_"],
+[class*="members_"] {
+  border-color: transparent !important;
+}
+
+/* Colonne des serveurs, liste des salons, membres : léger verre sombre pour la lisibilité */
+nav[class*="guilds"],
+[class*="sidebar_"]:not([class*="sidebarList"]) {
+  background: rgba(0, 0, 0, 0.42) !important;
+}
+[class*="members_"] {
+  background: rgba(0, 0, 0, 0.42) !important;
+}
+
+/* Zone de saisie du chat */
+[class*="channelTextArea"] [class*="scrollableContainer"] {
+  background: var(--nc-glass) !important;
+  border: 1px solid rgba(255, 255, 255, 0.10) !important;
+  border-radius: 12px !important;
+}
+
+/* Panneau utilisateur en bas à gauche */
+[class*="panels_"],
+section[class*="panels"] {
+  background: rgba(0, 0, 0, 0.94) !important;
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.08) !important;
+}
+[class*="panels_"] > *,
+section[class*="panels"] > * {
+  background: transparent !important;
+}
+
+/* ============================================================
+   6. MESSAGES
+   ============================================================ */
+[class*="message_"],
+[class*="messageListItem"],
+[class*="cozyMessage"] {
+  background: transparent !important;
+}
+
+[class*="message_"]:hover {
+  background: rgba(255, 255, 255, 0.04) !important;
+}
+
+[class*="mentioned_"] {
+  background: var(--nc-accent-soft) !important;
+}
+
+[class*="markup_"] {
+  color: var(--nc-text);
+  text-shadow: 0 0 4px rgba(0, 0, 0, 0.85);
+}
+
+[class*="embedWrapper"],
+[class*="embedFull"],
+[class*="attachment"],
+[class*="wrapperAudio"],
+[class*="wrapperControlsHidden"] {
+  background: var(--nc-glass) !important;
+  border-color: rgba(255, 255, 255, 0.10) !important;
+}
+
+code,
+[class*="inlineCode"],
+.hljs,
+pre {
+  background: rgba(0, 0, 0, 0.35) !important;
+  border-color: rgba(255, 255, 255, 0.10) !important;
+}
+
+/* ============================================================
+   7. CANAUX / SERVEURS : survol et sélection
+   ============================================================ */
+[class*="modeSelected"],
+[class*="selected_"][class*="item"] {
+  background-color: var(--nc-accent-soft) !important;
+}
+
+[class*="wrapper_"]:hover [class*="link_"],
+[class*="containerDefault"]:hover [class*="content_"] {
+  background-color: rgba(255, 255, 255, 0.07) !important;
+}
+
+[class*="numberBadge"],
+[class*="lowerBadge"] {
+  background-color: var(--nc-accent) !important;
+  color: #000 !important;
+}
+[class*="numberBadge"] *,
+[class*="lowerBadge"] * {
+  color: #000 !important;
+}
+
+/* ============================================================
+   8. MENUS, POPOUTS, MODALS, TOOLTIPS : verre flouté
+   ============================================================ */
+[class*="menu_"],
+[class*="popout_"],
+[class*="popoutContainer"],
+[class*="modal_"],
+[class*="root_"][class*="modal"],
+[class*="focusLock"] > [class*="root_"],
+[class*="quickswitcher"],
+[class*="userPopout"],
+[class*="userProfile"],
+[class*="emojiPicker"],
+[class*="contentWrapper"],
+[class*="lookFilled"][class*="select"],
+[class*="tooltip_"],
+[class*="autocomplete"],
+[class*="searchPopout"],
+[class*="channelNotice"],
+[class*="uploadModal"],
+[class*="container_"][class*="Floating"] {
+  background: var(--nc-glass-strong) !important;
+  border: 1px solid rgba(255, 255, 255, 0.10) !important;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.55) !important;
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+}
+
+[class*="modal_"] [class*="header"],
+[class*="modal_"] [class*="footer"],
+[class*="modal_"] [class*="content_"],
+[class*="modal_"] [class*="scroller"] {
+  background: transparent !important;
+}
+
+[class*="backdrop_"] {
+  background-color: rgba(0, 0, 0, 0.65) !important;
+}
+
+/* ============================================================
+   9. PARAMÈTRES UTILISATEUR / SERVEUR
+   ============================================================ */
+[class*="standardSidebarView"],
+[class*="contentRegion"],
+[class*="contentRegionScroller"],
+[class*="sidebarRegion"],
+[class*="sidebarRegionScroller"],
+[class*="contentColumn"],
+[class*="sidebar_"][class*="side"] {
+  background: transparent !important;
+}
+
+[class*="card_"],
+[class*="cardPrimary"],
+[class*="connectedAccountContainer"],
+[class*="container_"][class*="Card"] {
+  background: var(--nc-glass) !important;
+  border-color: rgba(255, 255, 255, 0.10) !important;
+}
+
+/* ============================================================
+   10. BOUTONS, ICÔNES, LIENS
+   ============================================================ */
+[class*="lookFilled"][class*="colorBrand"] {
+  background-color: rgba(255, 255, 255, 0.08) !important;
+  border: 1px solid rgba(255, 255, 255, 0.3) !important;
+  color: #ffffff !important;
+}
+[class*="lookFilled"][class*="colorBrand"]:hover {
+  background-color: rgba(255, 255, 255, 0.15) !important;
+}
+
+a,
+[class*="anchor_"] {
+  color: var(--nc-accent);
+}
+
+[class*="icon_"],
+[class*="iconWrapper"] svg,
+[class*="toolbar"] svg {
+  color: #ffffff;
+}
+
+/* Interrupteurs activés */
+[class*="checked"] [class*="control_"],
+[class*="checked_"] {
+  background-color: var(--nc-accent) !important;
+}
+
+/* ============================================================
+   11. BARRES DE DÉFILEMENT
+   ============================================================ */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track,
+::-webkit-scrollbar-corner {
+  background: transparent !important;
+  border: none !important;
+}
+::-webkit-scrollbar-thumb {
+  background-color: var(--nc-accent) !important;
+  border: none !important;
+  border-radius: 8px;
+}
+
+/* ============================================================
+   12. LISIBILITÉ
+   ============================================================ */
+::placeholder {
+  color: rgba(255, 255, 255, 0.65) !important;
+}
+
+[class*="username_"],
+[class*="channelName"],
+[class*="name_"],
+[class*="title_"],
+h1, h2, h3 {
+  text-shadow: 0 0 5px rgba(0, 0, 0, 0.7);
+}
+
+::selection {
+  background: var(--nc-accent);
+  color: #000;
+}
+
+/* ============================================================
+   13. CORRECTIFS
+   ============================================================ */
+
+/* Barres "NOUVEAU" (haut/bas de la liste des serveurs) : verre sombre + texte blanc */
+[class*="unreadMentions"],
+[class*="mentionsIndicator"],
+[class*="guilds"] [class*="mention_"],
+nav [class*="mention_"] {
+  background: rgba(0, 0, 0, 0.88) !important;
+  background-color: rgba(0, 0, 0, 0.88) !important;
+  border: 1px solid rgba(255, 255, 255, 0.33) !important;
+  border-radius: 10px !important;
+  color: #ffffff !important;
+  box-shadow: none !important;
+}
+[class*="unreadMentions"] *,
+[class*="mentionsIndicator"] *,
+[class*="guilds"] [class*="mention_"] *,
+nav [class*="mention_"] * {
+  background: transparent !important;
+  color: #ffffff !important;
+  fill: #ffffff !important;
+}
+
+/* Boutons pleins : texte noir sur accent clair, quelle que soit la classe utilisée */
+button[class*="colorBrand"],
+[class*="button_"][class*="colorBrand"],
+[class*="lookFilled"][class*="colorBrand"] {
+  background-color: rgba(255, 255, 255, 0.08) !important;
+  border: 1px solid rgba(255, 255, 255, 0.3) !important;
+  color: #ffffff !important;
+}
+button[class*="colorBrand"]:hover,
+[class*="button_"][class*="colorBrand"]:hover {
+  background-color: rgba(255, 255, 255, 0.15) !important;
+}
+button[class*="colorBrand"] *,
+[class*="button_"][class*="colorBrand"] * {
+  color: #ffffff !important;
+}
+
+/* Icône de serveur sélectionnée / bouton Accueil */
+[class*="selected_"] [class*="icon_"][class*="guild"],
+[class*="wrapper_"][class*="selected"] [class*="childWrapper"] {
+  background-color: var(--nc-accent) !important;
+  color: #000000 !important;
+}
+
+/* Rien ne doit déborder sur le bord gauche de la fenêtre (restes de salons visibles) */
+html, body, #app-mount {
+  overflow: hidden !important;
+}
+nav[class*="guilds"],
+[class*="guilds_"],
+[class*="wrapper_"][class*="guilds"] {
+  overflow-x: hidden !important;
+}
+
+/* Liste des MP : le texte ne doit pas passer sous la zone vocale */
+[class*="privateChannels"] [class*="scroller"] {
+  padding-bottom: 12px;
+}
+
+/* Cartes "En ligne / Activité" à droite : verre un peu plus sombre */
+[class*="activityFeed"] [class*="card_"],
+[class*="nowPlayingColumn"] [class*="card_"],
+[class*="nowPlayingColumn"] [class*="container_"] {
+  background: rgba(0, 0, 0, 0.32) !important;
+  border-color: rgba(255, 255, 255, 0.10) !important;
+}
+
+/* Étoiles un peu moins agressives derrière le texte */
+#app-mount::before { opacity: .75; }
+
+/* Boutons du panneau vocal (caméra / partage d'écran / activités) : plus en bleu plein */
+[class*="panels_"] button[class*="lookFilled"],
+[class*="panels_"] [class*="lookFilled"],
+[class*="panels_"] button[class*="Brand"],
+[class*="panels_"] button[class*="Primary"],
+[class*="panels_"] button[class*="Secondary"],
+[class*="panels_"] [class*="actionButtons"] button,
+[class*="panels_"] [class*="buttons_"] button,
+section[class*="panels"] button[class*="lookFilled"],
+section[class*="panels"] [class*="lookFilled"],
+section[class*="panels"] [class*="actionButtons"] button,
+section[class*="panels"] [class*="buttons_"] button {
+  background: rgba(255, 255, 255, 0.08) !important;
+  background-color: rgba(255, 255, 255, 0.08) !important;
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+  color: #ffffff !important;
+  border-radius: 8px !important;
+}
+[class*="panels_"] button[class*="lookFilled"]:hover,
+[class*="panels_"] [class*="actionButtons"] button:hover,
+[class*="panels_"] [class*="buttons_"] button:hover,
+section[class*="panels"] button[class*="lookFilled"]:hover,
+section[class*="panels"] [class*="actionButtons"] button:hover,
+section[class*="panels"] [class*="buttons_"] button:hover {
+  background: rgba(255, 255, 255, 0.12) !important;
+  border-color: rgba(255, 255, 255, 0.28) !important;
+}
+[class*="panels_"] button[class*="lookFilled"] *,
+[class*="panels_"] [class*="actionButtons"] button *,
+[class*="panels_"] [class*="buttons_"] button *,
+section[class*="panels"] button[class*="lookFilled"] *,
+section[class*="panels"] [class*="actionButtons"] button *,
+section[class*="panels"] [class*="buttons_"] button * {
+  color: #ffffff !important;
+  fill: #ffffff !important;
+}
+
+/* Barre "NOUVEAUX MESSAGES NON LUS" + en-tête du serveur : fond flouté, sinon les salons passent dessous */
+[class*="unreadTop"],
+[class*="unreadBottom"],
+[class*="unreadBar"],
+[class*="unreadChannels"],
+[class*="sidebar_"] header,
+[class*="sidebar_"] [class*="bannerVisible"] {
+  background: rgba(0, 0, 0, 0.88) !important;
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  border-color: rgba(255, 255, 255, 0.08) !important;
+}
+[class*="unreadTop"] *,
+[class*="unreadBottom"] *,
+[class*="unreadBar"] *,
+[class*="unreadChannels"] * {
+  color: #ffffff !important;
+}
+
+/* Tout noir : liens blancs soulignés au survol */
+a:hover,
+[class*="anchor_"]:hover {
+  text-decoration: underline;
+}
+
+/* Voile noir léger sur toute l'interface (monte/baisse 0.25 pour assombrir plus ou moins) */
+#app-mount > [class*="app_"],
+#app-mount > div {
+  background: rgba(0, 0, 0, 0.25) !important;
+}
